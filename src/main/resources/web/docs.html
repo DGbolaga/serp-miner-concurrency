@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>serp-miner · how it works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-inner">
+    <div class="brand">
+      <span class="brand-name">serp-miner</span>
+      <a class="brand-link" href="/">Run an analysis</a>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <article class="prose">
+
+    <p class="eyebrow">Documentation</p>
+    <h1>Assignment 1: scope in plain terms</h1>
+
+    <h2>What the program does</h2>
+    <p>Search engines give you titles, links, and a snippet. That is fine for browsing
+    and useless for research. If I want to know what features crime-reporting
+    systems actually have, I have to open thirty papers and read them myself.</p>
+
+    <p>So the program does that reading for me. It queries an academic search API,
+    pulls back a set of papers, reads each one, extracts structured information, and
+    counts it up across the whole set. The output is a ranked table and a chart, not
+    a list of links.</p>
+
+    <p>It runs as a small website. I type a query, choose how many papers and how many
+    threads, press run, and watch the counters move while the workers fetch and
+    parse. When it finishes I get the results on screen and can download them as
+    CSV or JSON.</p>
+
+    <h2>Two analyses</h2>
+
+    <p><strong>Analysis A, crime-reporting systems.</strong> Search for papers describing
+    crime-reporting systems. For each paper, check which of sixteen known features
+    the system has: anonymous reporting, GPS tagging, photo upload, SMS fallback,
+    panic button, and so on. Build a matrix of papers against features. Rank the
+    features by how many systems have them. That ranking is what the question means
+    by &ldquo;categorise the features in order of numbers of systems having the feature.&rdquo;</p>
+
+    <p><strong>Analysis B, deep learning papers.</strong> Search arXiv for deep learning papers,
+    download the PDFs, pull out the section and sub-section headings, normalise them
+    so that &ldquo;Related Works&rdquo; and &ldquo;Related Work&rdquo; count as the same thing, and count
+    how many papers use each one. The result says something like &ldquo;every paper has an
+    Introduction, 91 percent have Related Work, only 34 percent have Limitations.&rdquo;</p>
+
+    <p>Same pipeline both times. Only the extraction step differs.</p>
+
+    <h2>Where the concurrency is</h2>
+
+    <p>This is a concurrency assignment, so the pipeline is the point.</p>
+
+    <p>Fetching thirty papers means thirty network calls. Done one after another that
+    is slow, and almost all of the time is spent waiting rather than computing.
+    Doing them in parallel is the obvious win. The program runs three stages:</p>
+
+    <ol>
+      <li>Search. Ask the API for the list of papers.</li>
+      <li>Fetch. A pool of threads downloads them.</li>
+      <li>Extract. A second pool parses each one and records what it found.</li>
+    </ol>
+
+    <p>A blocking queue sits between fetch and extract, so if extraction falls behind,
+    the fetchers block instead of piling up unbounded work in memory. A semaphore
+    caps how many requests hit any single host at once, so I am not hammering
+    arXiv. A concurrent map collects the counts from all worker threads.</p>
+
+    <p>The program can also run the same job single threaded, so I can put a real
+    speedup number in the report instead of asserting that threads are faster.</p>
+
+    <h2>What I am not building</h2>
+
+    <p>Not a search engine and not a crawler. I query existing APIs, OpenAlex and
+    arXiv, both of which are free and meant to be queried.</p>
+
+    <p>Not automatic understanding of the papers. Feature detection is keyword matching
+    against a vocabulary I define and can show, which is honest about what it does.
+    Heading detection is pattern matching on numbered section headers. Neither is
+    machine learning and neither pretends to be.</p>
+
+    <p>Not a framework app. The web server is the one built into the JDK. Two
+    libraries, Jackson for reading JSON and PDFBox for reading PDFs. That is the
+    whole dependency list.</p>
+
+    <h2>Deliverables</h2>
+
+    <ul>
+      <li>A Java web application I can run with one command</li>
+      <li>Both analyses working end to end with at least 10 papers each</li>
+      <li>Ranked bar chart and presence matrix for analysis A, ranked bar chart for B</li>
+      <li>CSV and JSON export</li>
+      <li>A timing comparison of threaded against single threaded</li>
+      <li>Documentation explaining each stage</li>
+    </ul>
+
+  </article>
+</main>
+
+</body>
+</html>

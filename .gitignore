@@ -1,0 +1,15 @@
+# Maven build output
+target/
+
+# Local config override. Main.java prefers this file over the copy on the
+# classpath, so it holds the real contact email and stays off GitHub.
+/config.properties
+
+# Downloaded PDFs used by the extract benchmark
+bench-pdfs/
+
+# Editors and OS
+.idea/
+*.iml
+.vscode/
+.DS_Store

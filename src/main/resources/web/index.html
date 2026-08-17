@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>serp-miner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-inner">
+    <div class="brand">
+      <span class="brand-name">serp-miner</span>
+      <a class="brand-link" href="/docs.html">How it works</a>
+    </div>
+
+    <form class="controls" id="controls">
+      <label class="field">
+        <span class="field-label">Analysis</span>
+        <select id="analysis">
+          <option value="features">A · Crime-reporting features</option>
+          <option value="headings">B · Deep learning headings</option>
+        </select>
+      </label>
+
+      <label class="field field-grow">
+        <span class="field-label">Query</span>
+        <input id="query" type="text" value="crime reporting system mobile application">
+      </label>
+
+      <label class="field field-narrow">
+        <span class="field-label">Papers</span>
+        <input id="paperCount" type="number" min="1" max="100" value="12">
+      </label>
+
+      <label class="field field-narrow">
+        <span class="field-label">Fetch</span>
+        <input id="fetchThreads" type="number" min="1" max="32" value="6">
+      </label>
+
+      <label class="field field-narrow">
+        <span class="field-label">Extract</span>
+        <input id="extractThreads" type="number" min="1" max="32" value="4">
+      </label>
+
+      <label class="check">
+        <input id="sequential" type="checkbox" checked>
+        <span>Compare single threaded</span>
+      </label>
+
+      <button class="btn btn-primary" id="run" type="submit">Run analysis</button>
+      <button class="btn" id="stop" type="button" hidden>Stop</button>
+    </form>
+  </div>
+</header>
+
+<main class="page">
+
+  <section id="empty" class="empty">
+    <p>No results yet. Choose an analysis and press run.</p>
+  </section>
+
+  <section id="error" class="notice" hidden></section>
+
+  <section id="running" class="running" hidden>
+    <p class="eyebrow">Running</p>
+    <div class="counters">
+      <div class="counter"><span class="counter-n" id="c-found">0</span><span class="counter-l">found</span></div>
+      <div class="counter"><span class="counter-n" id="c-fetched">0</span><span class="counter-l">fetched</span></div>
+      <div class="counter"><span class="counter-n" id="c-extracted">0</span><span class="counter-l">extracted</span></div>
+      <div class="counter"><span class="counter-n counter-warn" id="c-failed">0</span><span class="counter-l">failed</span></div>
+    </div>
+    <div class="progress"><div class="progress-fill" id="progress"></div></div>
+    <p class="muted mono" id="running-note">Searching…</p>
+  </section>
+
+  <section id="results" hidden>
+
+    <div class="summary">
+      <div>
+        <p class="eyebrow">Result</p>
+        <h2 id="summary-title">—</h2>
+        <p class="muted" id="summary-sub">—</p>
+      </div>
+      <div class="summary-actions">
+        <button class="btn" id="csv" type="button">Download CSV</button>
+        <button class="btn" id="json" type="button">Download JSON</button>
+      </div>
+    </div>
+
+    <div class="timing" id="timing"></div>
+
+    <section class="block">
+      <p class="eyebrow">Ranked by number of papers</p>
+      <div id="chart"></div>
+    </section>
+
+    <section class="block" id="matrix-block" hidden>
+      <p class="eyebrow">Presence matrix</p>
+      <p class="muted small">Rows are papers, columns are features. A filled square means the feature was detected.</p>
+      <div class="matrix-scroll"><div id="matrix"></div></div>
+    </section>
+
+    <section class="block">
+      <p class="eyebrow">Papers</p>
+      <div class="table-scroll"><table id="papers"></table></div>
+    </section>
+
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "_comment": "Analysis B. `synonyms` maps a normalised heading to its canonical form. `known` lists section names accepted even without numbering. `discard` drops tail matter that is not a real section.",
+
+  "synonyms": {
+    "related works": "related work",
+    "literature review": "related work",
+    "background and related work": "related work",
+    "prior work": "related work",
+    "method": "methodology",
+    "methods": "methodology",
+    "proposed method": "methodology",
+    "proposed approach": "methodology",
+    "our approach": "methodology",
+    "our method": "methodology",
+    "approach": "methodology",
+    "experiment": "experiments",
+    "experimental setup": "experiments",
+    "experimental results": "results",
+    "experiments and results": "results",
+    "evaluation": "experiments",
+    "result": "results",
+    "conclusions": "conclusion",
+    "conclusion and future work": "conclusion",
+    "concluding remarks": "conclusion",
+    "summary": "conclusion",
+    "introduction and motivation": "introduction",
+    "motivation": "introduction",
+    "discussions": "discussion",
+    "limitation": "limitations",
+    "future works": "future work",
+    "ablation study": "ablation",
+    "ablation studies": "ablation",
+    "datasets": "dataset",
+    "data": "dataset",
+    "implementation details": "implementation",
+    "model architecture": "architecture",
+    "network architecture": "architecture",
+    "problem formulation": "problem statement",
+    "preliminary": "preliminaries",
+    "broader impact": "broader impacts"
+  },
+
+  "known": [
+    "abstract", "introduction", "related work", "background", "preliminaries",
+    "methodology", "architecture", "implementation", "dataset", "experiments",
+    "results", "discussion", "ablation", "analysis", "limitations",
+    "conclusion", "future work", "problem statement", "evaluation metrics",
+    "training", "broader impacts", "notation", "overview"
+  ],
+
+  "discard": [
+    "references", "reference", "bibliography", "acknowledgements", "acknowledgments",
+    "acknowledgement", "appendix", "appendices", "supplementary material",
+    "supplementary", "author contributions", "funding", "conflict of interest",
+    "ethics statement", "table of contents"
+  ]
+}

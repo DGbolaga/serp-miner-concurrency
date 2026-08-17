@@ -1,0 +1,69 @@
+{
+  "_comment": "Vocabulary for Analysis A. A feature counts as present if any of its phrases appears in the lowercased title + abstract. Edit freely - this file is the whole definition of what 'has this feature' means.",
+  "features": [
+    {
+      "name": "Anonymous reporting",
+      "phrases": ["anonymous", "anonymity", "anonymous report", "without revealing identity", "identity protection", "confidential report", "whistleblow"]
+    },
+    {
+      "name": "Geolocation and GPS tagging",
+      "phrases": ["gps", "geolocation", "geo-location", "geotag", "location tracking", "coordinates", "latitude", "geographic location"]
+    },
+    {
+      "name": "Media evidence upload",
+      "phrases": ["photo", "image upload", "video evidence", "multimedia", "attach evidence", "capture image", "audio recording", "upload evidence"]
+    },
+    {
+      "name": "Real-time alerts and notifications",
+      "phrases": ["real-time alert", "notification", "push notification", "instant alert", "real time notification", "alert system", "broadcast alert"]
+    },
+    {
+      "name": "SMS or USSD channel",
+      "phrases": ["sms", "ussd", "text message", "short message service", "gsm", "feature phone", "toll-free number"]
+    },
+    {
+      "name": "Crime type classification",
+      "phrases": ["crime type", "crime category", "categorise crime", "categorize crime", "incident type", "classification of crime", "offence type"]
+    },
+    {
+      "name": "Map and hotspot visualisation",
+      "phrases": ["hotspot", "heat map", "heatmap", "map visualisation", "map visualization", "crime mapping", "spatial visualisation", "google maps"]
+    },
+    {
+      "name": "Police or admin dashboard",
+      "phrases": ["dashboard", "admin panel", "police portal", "administrator interface", "law enforcement interface", "control panel", "back office"]
+    },
+    {
+      "name": "Report status tracking and feedback",
+      "phrases": ["status tracking", "track report", "case status", "feedback to user", "report progress", "follow-up", "case tracking"]
+    },
+    {
+      "name": "User authentication and verification",
+      "phrases": ["authentication", "login", "user verification", "otp", "two-factor", "registered user", "credential", "identity verification"]
+    },
+    {
+      "name": "Offline capability and sync",
+      "phrases": ["offline", "synchronis", "synchroniz", "intermittent connectivity", "low bandwidth", "store and forward", "cache locally"]
+    },
+    {
+      "name": "Machine learning or prediction",
+      "phrases": ["machine learning", "predictive", "prediction", "neural network", "classifier", "deep learning", "data mining", "artificial intelligence"]
+    },
+    {
+      "name": "Emergency panic button",
+      "phrases": ["panic button", "sos button", "emergency button", "distress signal", "panic alert", "one-touch emergency", "sos alert"]
+    },
+    {
+      "name": "Analytics and statistics",
+      "phrases": ["analytics", "statistical analysis", "crime statistics", "trend analysis", "reporting dashboard", "data visualisation", "data visualization"]
+    },
+    {
+      "name": "Encryption and privacy protection",
+      "phrases": ["encryption", "encrypted", "cryptograph", "privacy protection", "secure transmission", "data protection", "hashing", "ssl"]
+    },
+    {
+      "name": "Multi-language support",
+      "phrases": ["multi-language", "multilingual", "local language", "language support", "translation", "localisation", "localization", "vernacular"]
+    }
+  ]
+}
